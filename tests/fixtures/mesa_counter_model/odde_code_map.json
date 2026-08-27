@@ -1,0 +1,16 @@
+{
+  "mappings": [
+    {
+      "odde_path": "agent_types[0].behaviors[0]",
+      "file": "src/agents.py",
+      "symbol": "CounterAgent.step",
+      "test": "tests/test_step.py"
+    },
+    {
+      "odde_path": "observation_metrics[0]",
+      "file": "src/model.py",
+      "symbol": "mean_value",
+      "test": "tests/test_metrics.py"
+    }
+  ]
+}

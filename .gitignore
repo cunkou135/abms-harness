@@ -1,0 +1,19 @@
+# Python bytecode and tool caches are machine-generated, not project artifacts.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local virtual environments and editor metadata.
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Local secrets must never be committed if added later.
+.env
+.env.*
+!.env.example
+
+# Operating-system noise.
+Thumbs.db
+.DS_Store

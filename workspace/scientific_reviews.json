@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "reviews": {
+    "odde": {
+      "checkpoint": "odde",
+      "label": "ODD-E scientific specification",
+      "approved": true,
+      "review_content": {
+        "notes": "用户确认 SIR ODD-E：封闭人群、静态 ER 接触网络、单类型 person 个体（S/I/R 状态与感染计时）、固定传染期康复、β/p/初始感染/传染期参数、熄灭或 max_steps 终止、5 个模型级指标与涌现分析要求。"
+      },
+      "subject_fingerprint": "994610bf56e8b37f014843bb9bf9449de5ef9c3d0bfcc553d3c3146b31d0c582",
+      "reviewed_at": "2026-08-24T07:56:15.113714+00:00",
+      "reviewer": "Harness user"
+    },
+    "metric_formulas": {
+      "checkpoint": "metric_formulas",
+      "label": "metric definitions and formulas",
+      "approved": true,
+      "review_content": {
+        "metrics": [
+          {
+            "name": "susceptible_count",
+            "formula": "S(t) = #{ i : state_i(t)=S }",
+            "interpretation": "第 t 步易感人数"
+          },
+          {
+            "name": "infected_count",
+            "formula": "I(t) = #{ i : state_i(t)=I }",
+            "interpretation": "第 t 步感染人数，用于观测传播峰值与进程"
+          },
+          {
+            "name": "recovered_count",
+            "formula": "R(t) = #{ i : state_i(t)=R }",
+            "interpretation": "第 t 步康复人数，无再感染故等于累计康复数"
+          },
+          {
+            "name": "peak_infected",
+            "formula": "P(t) = max_{0<=s<=t} I(s)",
+            "interpretation": "截至 t 的最大同时感染人数，即传播峰值"
+          },
+          {
+            "name": "cumulative_infected",
+            "formula": "C(t) = sum_{s=0..t} deltaI_plus(s) = I(t)+R(t)",
+            "interpretation": "累计感染总数，用于度量最终感染规模"
+          }
+        ],
+        "invariants": [
+          "S(t)+I(t)+R(t)=N",
+          "C(t)=I(t)+R(t)"
+        ]
+      },
+      "subject_fingerprint": "d72db5dd9d2721c87b26b3b0d84b5e336671fa035c96e6bd076ac5f82e136f44",
+      "reviewed_at": "2026-08-24T07:57:21.050122+00:00",
+      "reviewer": "Harness user"
+    },
+    "behavior_rules": {
+      "checkpoint": "behavior_rules",
+      "label": "key agent behavior and interaction rules",
+      "approved": true,
+      "review_content": {
+        "rules": [
+          {
+            "agent_type": "person",
+            "rule": "传播：I 个体对每个 S 邻居以概率 infection_probability 独立判定感染，被感染者转 I 且当步不再传播"
+          },
+          {
+            "agent_type": "person",
+            "rule": "病程推进：I 个体每步 time_infected 加 1"
+          },
+          {
+            "agent_type": "person",
+            "rule": "康复：time_infected >= infectious_duration 的 I 个体转为 R"
+          },
+          {
+            "agent_type": "person",
+            "rule": "免疫：R 不再被感染也不传播；S 无 I 邻居时保持 S"
+          }
+        ],
+        "activation_order": "每步同步：先传播（所有当前 I 对其 S 邻居），再病程推进+康复"
+      },
+      "subject_fingerprint": "112b41f017a035805e0d9f3a021f98c3c7050fd55ceed942b46c7ff25a75a23f",
+      "reviewed_at": "2026-08-24T07:57:25.442274+00:00",
+      "reviewer": "Harness user"
+    },
+    "pilot_results": {
+      "checkpoint": "pilot_results",
+      "label": "actual Mesa pilot results",
+      "approved": true,
+      "review_content": {
+        "parameters": {
+          "population_size": 400,
+          "initial_infected": 5,
+          "infection_probability": 0.3,
+          "infectious_duration": 8,
+          "contact_probability": 0.02
+        },
+        "seed": 1729,
+        "steps": 10,
+        "agent_count": 400,
+        "reproducible": true,
+        "final_metrics": {
+          "susceptible_count": 0,
+          "infected_count": 238,
+          "recovered_count": 162,
+          "peak_infected": 396,
+          "cumulative_infected": 400
+        },
+        "notes": "用户确认真实 pilot：超临界爆发，10 步内全人群感染、峰值 396，同种子可复现。"
+      },
+      "subject_fingerprint": "31516b50a91588773a701cc08bcae504dffa2b8b13fc3e01e375cf55053ae959",
+      "reviewed_at": "2026-08-24T08:06:10.069949+00:00",
+      "reviewer": "Harness user"
+    }
+  }
+}

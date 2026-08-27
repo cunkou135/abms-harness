@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "model": {
+    "model_id": "sir_spread",
+    "engine": "mesa",
+    "engine_version": "3.5.1",
+    "code_hash": "8a1d7fe4088b926b53eb4bc7b3a07858d40b88f710f00ce66bc84d4f9cb4e74c"
+  },
+  "base_parameters": {
+    "population_size": 400,
+    "initial_infected": 5,
+    "infection_probability": 0.3,
+    "infectious_duration": 8,
+    "contact_probability": 0.02
+  },
+  "runtime": {
+    "max_steps": 200,
+    "timeout_seconds": 120
+  },
+  "data_recording": {
+    "required_metrics": [
+      "susceptible_count",
+      "infected_count",
+      "recovered_count",
+      "peak_infected",
+      "cumulative_infected"
+    ]
+  },
+  "experiment_organization": {
+    "parameter_sweep": [
+      {
+        "parameter": "infection_probability",
+        "values": [
+          0.02,
+          0.05,
+          0.08,
+          0.12,
+          0.18,
+          0.3
+        ]
+      },
+      {
+        "parameter": "contact_probability",
+        "values": [
+          0.01,
+          0.02,
+          0.04
+        ]
+      }
+    ],
+    "repetitions": 10,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "max_retries": 3,
+    "task_groups": [
+      {
+        "group_id": "sparse_network",
+        "description": "p=0.01 稀疏接触网络",
+        "selector": {
+          "contact_probability": 0.01
+        },
+        "depends_on": []
+      },
+      {
+        "group_id": "medium_network",
+        "description": "p=0.02 中等接触网络",
+        "selector": {
+          "contact_probability": 0.02
+        },
+        "depends_on": []
+      },
+      {
+        "group_id": "dense_network",
+        "description": "p=0.04 稠密接触网络",
+        "selector": {
+          "contact_probability": 0.04
+        },
+        "depends_on": []
+      }
+    ]
+  },
+  "analysis": {
+    "primary_metric": "peak_infected",
+    "primary_parameter": "infection_probability"
+  },
+  "result_delivery": {
+    "required_outputs": [
+      "trajectory_csv",
+      "summary_json"
+    ]
+  }
+}

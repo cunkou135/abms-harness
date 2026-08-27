@@ -1,0 +1,5 @@
+2026-08-24T08:31:19.176835+00:00 initialized engine=mesa model=sir_spread revision=12 code_hash=8a1d7fe4088b926b53eb4bc7b3a07858d40b88f710f00ce66bc84d4f9cb4e74c seed=9
+2026-08-24T08:32:31.751374+00:00 mesa_run ok=True category=None
+--- stdout ---
+__ABMS_RESULT__{"ok": true, "summary": {"instance_id": "run_109", "seed": 9, "parameters": {"population_size": 400, "initial_infected": 5, "infection_probability": 0.12, "infectious_duration": 8, "contact_probability": 0.02}, "executed_steps": 20, "model_steps": 20, "terminated_by_model": true, "agent_count": 400, "required_metrics": ["susceptible_count", "infected_count", "recovered_count", "peak_infected", "cumulative_infected"], "final_metrics": {"susceptible_count": 1, "infected_count": 0, "recovered_count": 399, "peak_infected": 343, "cumulative_infected": 399}, "model_id": "sir_spread", "model_code_hash": "8a1d7fe4088b926b53eb4bc7b3a07858d40b88f710f00ce66bc84d4f9cb4e74c"}, "result_files": ["E:\\work\\jk项目\\课题八\\260823\\abms-agent-mvp\\results\\runs\\run_109_trajectory.csv", "E:\\work\\jk项目\\课题八\\260823\\abms-agent-mvp\\results\\runs\\run_109_summary.json"]}
+

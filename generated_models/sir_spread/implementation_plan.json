@@ -1,0 +1,14 @@
+{
+  "approach": "Mesa 3.5.1 SIR model on a static Erdős–Rényi contact network (networkx) held in mesa.space.NetworkGrid; one person per node, edges are contacts.",
+  "agents": "src/agents.py PersonAgent (mesa.Agent) with disease_state in {S,I,R} and time_infected; helper methods infect/advance/recover.",
+  "model": "src/model.py SirModel (mesa.Model) builds network from contact_probability, seeds initial_infected, runs synchronous transmission-then-recovery step, maintains peak_infected and cumulative_infected counters, owns a mesa.DataCollector with the five required model metrics, and sets running=False when infected_count==0.",
+  "rng": "all stochastic decisions (network seed, initial case selection, per-edge infection) use model.random seeded from the rng constructor keyword for reproducibility.",
+  "metrics": [
+    "susceptible_count",
+    "infected_count",
+    "recovered_count",
+    "peak_infected",
+    "cumulative_infected"
+  ],
+  "tests": "five pytest files covering import/entrypoint, initialization, step dynamics, scientific invariants and metrics, and same-seed reproducibility; plus odde_code_map.json traceability to real symbols and tests."
+}

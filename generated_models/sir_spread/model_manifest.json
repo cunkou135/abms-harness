@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "model_id": "sir_spread",
+  "engine": {
+    "name": "mesa",
+    "version": "3.5.1"
+  },
+  "entrypoint": {
+    "module": "src.model",
+    "class": "SirModel"
+  },
+  "parameter_schema": {
+    "population_size": {
+      "type": "integer",
+      "default": 400,
+      "minimum": 2,
+      "maximum": 5000
+    },
+    "initial_infected": {
+      "type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "infection_probability": {
+      "type": "number",
+      "default": 0.3,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "infectious_duration": {
+      "type": "integer",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "contact_probability": {
+      "type": "number",
+      "default": 0.02,
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "required_metrics": [
+    {
+      "name": "susceptible_count",
+      "level": "model"
+    },
+    {
+      "name": "infected_count",
+      "level": "model"
+    },
+    {
+      "name": "recovered_count",
+      "level": "model"
+    },
+    {
+      "name": "peak_infected",
+      "level": "model"
+    },
+    {
+      "name": "cumulative_infected",
+      "level": "model"
+    }
+  ],
+  "termination": {
+    "default_max_steps": 200,
+    "stopping_condition": "infected_count == 0 (natural extinction) or steps >= max_steps"
+  }
+}

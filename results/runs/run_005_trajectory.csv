@@ -1,0 +1,11 @@
+index,susceptible_count,infected_count,recovered_count,peak_infected,cumulative_infected,record_index
+0,395,5,0,5,5,0
+1,395,5,0,5,5,1
+2,394,6,0,6,6,2
+3,394,6,0,6,6,3
+4,394,6,0,6,6,4
+5,394,6,0,6,6,5
+6,394,6,0,6,6,6
+7,394,6,0,6,6,7
+8,394,1,5,6,6,8
+9,394,0,6,6,6,9

@@ -1,0 +1,130 @@
+{
+  "version": "1.0",
+  "experiment_goal": "在封闭人群中仿真 SIR 传染病传播，观察并量化感染人数随时间的变化、传播峰值（同一时刻最大感染人数）与最终感染规模（累计感染人数/最终康复人数）。通过扫描感染概率 β、接触网络连边概率 p、初始感染者数量和传染期长度等参数进行涌现分析，识别流行是否爆发的阈值以及传播规模随参数的非线性变化。",
+  "scenario_environment": "一个封闭的、规模为 N 的有限人群：无出生、死亡、迁入迁出，也无外部感染输入。个体是网络上的节点，两个体之间的边表示一对可发生有效接触的联系，构成静态接触网络（拓扑在一次仿真运行内固定不变）。仿真按离散时间步同步推进。环境不提供地理空间，只提供接触拓扑结构。",
+  "agent_types": [
+    {
+      "name": "person",
+      "quantity": 400,
+      "state_variables": [
+        {
+          "name": "disease_state",
+          "description": "个体的疾病状态，取值 S（易感）、I（感染）、R（康复）三者之一；初始时除少数 I 外均为 S",
+          "type": "categorical",
+          "values": [
+            "S",
+            "I",
+            "R"
+          ]
+        },
+        {
+          "name": "time_infected",
+          "description": "个体自被感染以来经历的步数；仅对 I 状态个体递增，用于判断是否达到康复条件",
+          "type": "integer",
+          "minimum": 0
+        }
+      ],
+      "behaviors": [
+        {
+          "name": "transmit",
+          "description": "处于 I 状态的个体，对其每个处于 S 状态的邻居独立地以概率 infection_probability 发起传播，使该 S 邻居转为 I"
+        },
+        {
+          "name": "advance_and_recover",
+          "description": "处于 I 状态的个体每步将 time_infected 加 1；当 time_infected >= infectious_duration 时转为 R，此后保持 R 不再感染"
+        }
+      ],
+      "interactions": [
+        {
+          "type": "S_to_I",
+          "description": "I 个体与 S 邻居发生有效接触时，S 以概率 infection_probability 转为 I（传播发生在当前步所有 I 对 S 的同步判定中，新感染个体当步不再传播）"
+        },
+        {
+          "type": "I_to_R",
+          "description": "I 个体在感染后经过 infectious_duration 步自动转为 R；R 对再感染免疫且不传播"
+        }
+      ]
+    }
+  ],
+  "main_process": "初始化：创建 N=population_size 个 person 个体；按 contact_probability 生成 Erdős–Rényi 无向接触网络（节点=个体，边=接触）；随机选择 initial_infected 个个体设为 I（time_infected=0），其余为 S。每步按以下顺序同步推进：(1) 传播——遍历所有 I 个体，对每个 S 邻居以概率 infection_probability 判定感染，将命中者标记为 I（time_infected=0）；(2) 病程推进与康复——所有 I 个体 time_infected 加 1，达到 infectious_duration 者转为 R；(3) 记录本步 S、I、R 计数及累计/峰值统计。",
+  "experiment_parameters": [
+    {
+      "name": "population_size",
+      "type": "integer",
+      "default": 400,
+      "minimum": 1,
+      "maximum": 100000,
+      "description": "总人口数 N，即个体数量"
+    },
+    {
+      "name": "initial_infected",
+      "type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 400,
+      "description": "初始感染者数量，须小于 population_size"
+    },
+    {
+      "name": "infection_probability",
+      "type": "number",
+      "default": 0.3,
+      "minimum": 0,
+      "maximum": 1,
+      "description": "每条接触边的单步传播概率 β"
+    },
+    {
+      "name": "infectious_duration",
+      "type": "integer",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 100,
+      "description": "感染期长度（步），感染后经过该步数即康复"
+    },
+    {
+      "name": "contact_probability",
+      "type": "number",
+      "default": 0.02,
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Erdős–Rényi 接触网络连边概率 p，控制平均接触度"
+    }
+  ],
+  "experiment_organization": "采用全因子参数扫描：扫描 infection_probability（β）与 contact_probability（p）为主要涌现因子，可选加入 initial_infected；其余参数取基线值。每个参数组合以多个随机种子重复以估计随机波动（如 10 个种子）。任务按因子取值分组，组间依赖构成无环图。预估运行数量若超过 256 需显式确认。",
+  "termination_conditions": [
+    {
+      "condition": "infected_count == 0",
+      "description": "人群中不再有 I 个体，疫情自然熄灭，提前终止仿真（model.running 置为 False）"
+    },
+    {
+      "condition": "steps >= max_steps",
+      "description": "达到最大步数上限（默认 200）后强制终止，防止疫情长期不熄导致无限运行"
+    }
+  ],
+  "observation_metrics": [
+    {
+      "name": "susceptible_count",
+      "description": "当前处于 S 状态的个体数量 S(t)"
+    },
+    {
+      "name": "infected_count",
+      "description": "当前处于 I 状态的个体数量 I(t)，用于观测传播峰值与疫情进程"
+    },
+    {
+      "name": "recovered_count",
+      "description": "当前处于 R 状态的个体数量 R(t)，因无再感染等于累计康复数"
+    },
+    {
+      "name": "peak_infected",
+      "description": "截至当前步的最大同时感染人数 max(I(t))，即传播峰值"
+    },
+    {
+      "name": "cumulative_infected",
+      "description": "自仿真开始以来累计被感染的个体总数（所有 S→I 迁移的累计计数），用于度量最终感染规模"
+    }
+  ],
+  "result_requirements": [
+    "trajectory_csv: 每个时间步记录 S/I/R 计数、峰值感染与累计感染的时间序列",
+    "summary_json: 记录参数、种子、最终 S/I/R、传播峰值、最终感染规模、流行持续时间（从首例到熄灭的步数）及可复现信息",
+    "emergence_analysis: 以统计方法汇总不同 β、p 组合下传播峰值与最终感染规模，绘制随主参数变化的曲线并识别流行阈值/相变特征"
+  ]
+}

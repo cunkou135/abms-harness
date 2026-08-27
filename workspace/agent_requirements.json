@@ -1,0 +1,49 @@
+{
+  "source": "workspace/odde.json",
+  "requirements": [
+    {
+      "agent_type": "person",
+      "quantity": 400,
+      "required_state_variables": [
+        {
+          "name": "disease_state",
+          "description": "个体的疾病状态，取值 S（易感）、I（感染）、R（康复）三者之一；初始时除少数 I 外均为 S",
+          "type": "categorical",
+          "values": [
+            "S",
+            "I",
+            "R"
+          ]
+        },
+        {
+          "name": "time_infected",
+          "description": "个体自被感染以来经历的步数；仅对 I 状态个体递增，用于判断是否达到康复条件",
+          "type": "integer",
+          "minimum": 0
+        }
+      ],
+      "required_behaviors": [
+        {
+          "name": "transmit",
+          "description": "处于 I 状态的个体，对其每个处于 S 状态的邻居独立地以概率 infection_probability 发起传播，使该 S 邻居转为 I"
+        },
+        {
+          "name": "advance_and_recover",
+          "description": "处于 I 状态的个体每步将 time_infected 加 1；当 time_infected >= infectious_duration 时转为 R，此后保持 R 不再感染"
+        }
+      ],
+      "required_interactions": [
+        {
+          "type": "S_to_I",
+          "description": "I 个体与 S 邻居发生有效接触时，S 以概率 infection_probability 转为 I（传播发生在当前步所有 I 对 S 的同步判定中，新感染个体当步不再传播）"
+        },
+        {
+          "type": "I_to_R",
+          "description": "I 个体在感染后经过 infectious_duration 步自动转为 R；R 对再感染免疫且不传播"
+        }
+      ],
+      "generation_mode": "rule-based"
+    }
+  ],
+  "generated_at": "2026-08-24T07:56:18.616068+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "model_id": "counter_fixture",
+  "engine": {
+    "name": "mesa",
+    "version": "3.5.1"
+  },
+  "entrypoint": {
+    "module": "src.model",
+    "class": "SimulationModel"
+  },
+  "parameter_schema": {
+    "population_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 5
+    },
+    "increment": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "default": 1.0
+    }
+  },
+  "required_metrics": [
+    {
+      "name": "mean_value",
+      "level": "model",
+      "dtype": "number"
+    }
+  ],
+  "termination": {
+    "default_max_steps": 10,
+    "stopping_condition": "configured maximum steps"
+  }
+}

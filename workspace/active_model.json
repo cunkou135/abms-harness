@@ -1,0 +1,11 @@
+{
+  "model_id": "sir_spread",
+  "directory": "generated_models/sir_spread",
+  "revision": 12,
+  "code_hash": "8a1d7fe4088b926b53eb4bc7b3a07858d40b88f710f00ce66bc84d4f9cb4e74c",
+  "build_passed": true,
+  "pilot_passed": true,
+  "repair_count": 0,
+  "created_at": "2026-08-24T08:00:46.666574+00:00",
+  "updated_at": "2026-08-24T08:05:15.789233+00:00"
+}

@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-08-24T08:05:09.482131+00:00",
+  "model_id": "sir_spread",
+  "model_revision": 12,
+  "code_hash": "8a1d7fe4088b926b53eb4bc7b3a07858d40b88f710f00ce66bc84d4f9cb4e74c",
+  "passed": true,
+  "static": {
+    "passed": true,
+    "errors": [],
+    "warnings": []
+  },
+  "traceability": {
+    "valid": true,
+    "errors": [],
+    "mapping_count": 6
+  },
+  "contract": {
+    "ok": true,
+    "engine": "mesa",
+    "engine_version": "3.5.1",
+    "entrypoint": {
+      "module": "src.model",
+      "class": "SirModel"
+    },
+    "agent_count_after_one_step": 400,
+    "metrics_after_one_step": {
+      "susceptible_count": 379,
+      "infected_count": 21,
+      "recovered_count": 0,
+      "peak_infected": 21,
+      "cumulative_infected": 21
+    },
+    "process": {
+      "returncode": 0,
+      "stdout_tail": "__ABMS_RESULT__{\"ok\": true, \"engine\": \"mesa\", \"engine_version\": \"3.5.1\", \"entrypoint\": {\"module\": \"src.model\", \"class\": \"SirModel\"}, \"agent_count_after_one_step\": 400, \"metrics_after_one_step\": {\"susceptible_count\": 379, \"infected_count\": 21, \"recovered_count\": 0, \"peak_infected\": 21, \"cumulative_infected\": 21}}\n",
+      "stderr_tail": ""
+    }
+  },
+  "tests": {
+    "passed": true,
+    "returncode": 0,
+    "stdout_tail": "..............                                                           [100%]\n14 passed in 2.51s\n",
+    "stderr_tail": ""
+  }
+}

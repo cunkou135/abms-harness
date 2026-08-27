@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-08-24T08:05:15.787244+00:00",
+  "model_id": "sir_spread",
+  "model_revision": 12,
+  "code_hash": "8a1d7fe4088b926b53eb4bc7b3a07858d40b88f710f00ce66bc84d4f9cb4e74c",
+  "parameters": {
+    "population_size": 400,
+    "initial_infected": 5,
+    "infection_probability": 0.3,
+    "infectious_duration": 8,
+    "contact_probability": 0.02
+  },
+  "seed": 1729,
+  "steps": 10,
+  "passed": true,
+  "result": {
+    "ok": true,
+    "reproducible": true,
+    "executed_steps": 10,
+    "agent_count": 400,
+    "final_metrics": {
+      "susceptible_count": 0,
+      "infected_count": 238,
+      "recovered_count": 162,
+      "peak_infected": 396,
+      "cumulative_infected": 400
+    },
+    "record_count": 11,
+    "process": {
+      "returncode": 0,
+      "stdout_tail": "__ABMS_RESULT__{\"ok\": true, \"reproducible\": true, \"executed_steps\": 10, \"agent_count\": 400, \"final_metrics\": {\"susceptible_count\": 0, \"infected_count\": 238, \"recovered_count\": 162, \"peak_infected\": 396, \"cumulative_infected\": 400}, \"record_count\": 11}\n",
+      "stderr_tail": ""
+    }
+  }
+}

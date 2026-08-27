@@ -1,0 +1,11 @@
+- insert:
+    - id: abms-lab-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: abms_lab
+        transport: stdio
+        command: py
+        args: ['-B', '-u', 'mcp_server.py']
+        cwd: !!js process.cwd()
+        toolCallTimeoutMs: 30000
+        failOnStartupError: true

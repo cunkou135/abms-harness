@@ -1,0 +1,86 @@
+{
+  "agent_type": "person",
+  "generation_mode": "rule-based",
+  "source": "workspace/odde.json + Orchestrator LLM; scientific approval is recorded at the behavior_rules checkpoint",
+  "definition": {
+    "agent_type": "person",
+    "state_variables": [
+      {
+        "name": "disease_state",
+        "description": "S(易感)/I(感染)/R(康复)",
+        "type": "categorical",
+        "values": [
+          "S",
+          "I",
+          "R"
+        ]
+      },
+      {
+        "name": "time_infected",
+        "description": "感染后经过的步数，仅 I 状态递增",
+        "type": "integer",
+        "minimum": 0
+      }
+    ],
+    "behaviors": [
+      {
+        "name": "transmit",
+        "description": "I 个体向每个 S 邻居以概率 infection_probability 传播"
+      },
+      {
+        "name": "advance_and_recover",
+        "description": "I 个体每步 time_infected+1，达到 infectious_duration 转 R"
+      }
+    ],
+    "interactions": [
+      {
+        "type": "S_to_I",
+        "description": "I 与 S 接触以概率 infection_probability 使 S 转 I，新感染者当步不传播"
+      },
+      {
+        "type": "I_to_R",
+        "description": "I 经 infectious_duration 步转 R，终身免疫不传播"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "infection_probability",
+        "type": "number",
+        "description": "单边单步传播概率 β，由模型层提供"
+      },
+      {
+        "name": "infectious_duration",
+        "type": "integer",
+        "description": "感染期长度（步），由模型层提供"
+      }
+    ],
+    "rules": [
+      {
+        "name": "transmit",
+        "condition": "state == I 且邻居 state == S",
+        "action": "以概率 infection_probability 将该 S 邻居标记为 I（time_infected=0）"
+      },
+      {
+        "name": "advance",
+        "condition": "state == I",
+        "action": "time_infected += 1"
+      },
+      {
+        "name": "recover",
+        "condition": "state == I 且 time_infected >= infectious_duration",
+        "action": "state = R"
+      },
+      {
+        "name": "terminal_immunity",
+        "condition": "state == R",
+        "action": "保持 R，不再被感染也不传播"
+      }
+    ]
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "saved_at": "2026-08-24T07:56:35.242196+00:00"
+}

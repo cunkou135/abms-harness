@@ -1,0 +1,25 @@
+{
+  "instance_id": "run_154",
+  "model_id": "sir_spread",
+  "model_revision": 12,
+  "model_code_hash": "8a1d7fe4088b926b53eb4bc7b3a07858d40b88f710f00ce66bc84d4f9cb4e74c",
+  "parameters": {
+    "population_size": 400,
+    "initial_infected": 5,
+    "infection_probability": 0.3,
+    "infectious_duration": 8,
+    "contact_probability": 0.01
+  },
+  "seed": 4,
+  "max_steps": 200,
+  "timeout_seconds": 120,
+  "status": "COMPLETED",
+  "progress": 1.0,
+  "failure": null,
+  "result_files": [
+    "results/runs/run_154_trajectory.csv",
+    "results/runs/run_154_summary.json"
+  ],
+  "created_at": "2026-08-24T08:35:25.384203+00:00",
+  "updated_at": "2026-08-24T08:36:07.303058+00:00"
+}

@@ -1,0 +1,41 @@
+{
+  "model_id": "sir_spread",
+  "mappings": [
+    {
+      "odde_path": "scenario_environment",
+      "file": "src/model.py",
+      "symbol": "SirModel",
+      "test": "tests/test_initialization.py"
+    },
+    {
+      "odde_path": "agent_types[0].state_variables.disease_state",
+      "file": "src/agents.py",
+      "symbol": "PersonAgent",
+      "test": "tests/test_initialization.py"
+    },
+    {
+      "odde_path": "agent_types[0].behaviors.transmit",
+      "file": "src/model.py",
+      "symbol": "SirModel._transmit",
+      "test": "tests/test_step.py"
+    },
+    {
+      "odde_path": "agent_types[0].behaviors.advance_and_recover",
+      "file": "src/model.py",
+      "symbol": "SirModel._advance_and_recover",
+      "test": "tests/test_metrics_invariants.py"
+    },
+    {
+      "odde_path": "main_process",
+      "file": "src/model.py",
+      "symbol": "SirModel.step",
+      "test": "tests/test_step.py"
+    },
+    {
+      "odde_path": "observation_metrics",
+      "file": "src/model.py",
+      "symbol": "SirModel",
+      "test": "tests/test_metrics_invariants.py"
+    }
+  ]
+}
